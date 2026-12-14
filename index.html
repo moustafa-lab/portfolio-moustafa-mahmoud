@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Moustafa Mahmoud | Data Science, AI &amp; 3D Creative Technologist</title>
+  <meta name="description" data-i18n-content="meta.description"
+    content="Portfolio of Moustafa Mahmoud — Data Science, Machine Learning, Deep Learning, Computer Vision, NLP, and 3D &amp; Unity development.">
+  <meta name="author" content="Moustafa Mahmoud">
+  <meta name="theme-color" content="#FAF7F0">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Moustafa Mahmoud | Data Science, AI &amp; 3D Creative Technologist">
+  <meta property="og:description"
+    content="Turning messy real-world datasets into reliable ML systems, clear BI insights, and interactive 3D simulations.">
+  <!-- ADD IMAGE HERE: Open Graph share preview image (assets/images/og-preview.jpg, recommended 1200x630px) -->
+  <meta property="og:image" content="assets/images/og-preview.jpg">
+
+  <!-- Favicon Placeholder (inline SVG data URI + optional custom file link) -->
+  <!-- ADD LINK HERE: Replace with custom favicon file (e.g., assets/images/favicon.png, 32x32px or 64x64px) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B17457'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23FAF7F0'%3EMM%3C/text%3E%3C/svg%3E">
+
+  <!-- Early Theme & Language Initialization (prevents flash of wrong theme/direction) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+
+        var savedLang = localStorage.getItem("portfolio-lang");
+        var lang = savedLang === "ar" ? "ar" : "en";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- ===== PRELOADER ===== -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <div class="preloader-mark" aria-hidden="true">
+        <span class="preloader-ring"></span>
+        <span class="preloader-monogram">MM</span>
+      </div>
+      <p class="preloader-text" data-i18n="preloader.label">Loading portfolio...</p>
+    </div>
+  </div>
+
+  <!-- ===== 3D INTERACTIVE CANVAS & CURSOR GLOW ===== -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Skip Link for Keyboard Users -->
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
+
+  <!-- ===== NAVBAR HEADER ===== -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Moustafa Mahmoud">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <span class="brand-name" data-i18n="nav.brand">Moustafa Mahmoud</span>
+      </a>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" class="nav-link" data-section="education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">Experience</a>
+        </li>
+        <li><a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#testimonials" class="nav-link" data-section="testimonials"
+            data-i18n="nav.testimonials">Testimonials</a></li>
+        <li><a href="#certificates" class="nav-link" data-section="certificates"
+            data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#services" class="nav-link" data-section="services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle" class="icon-btn lang-btn" data-i18n-aria="nav.langToggle"
+          aria-label="Switch language to Arabic">
+          <span class="lang-pill-en">EN</span>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <span class="lang-pill-ar">ع</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn theme-btn" data-i18n-aria="nav.themeToggle"
+          aria-label="Toggle color theme" aria-pressed="false">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-controls="mobile-drawer"
+          aria-expanded="false" data-i18n-aria="nav.menuOpen" aria-label="Open navigation menu">
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" class="mobile-nav-link" data-section="education"
+            data-i18n="nav.education">Education</a></li>
+        <li><a href="#experience" class="mobile-nav-link" data-section="experience"
+            data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects" data-i18n="nav.projects">Projects</a>
+        </li>
+        <li><a href="#testimonials" class="mobile-nav-link" data-section="testimonials"
+            data-i18n="nav.testimonials">Testimonials</a></li>
+        <li><a href="#certificates" class="mobile-nav-link" data-section="certificates"
+            data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#services" class="mobile-nav-link" data-section="services" data-i18n="nav.services">Services</a>
+        </li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===== HOME / HERO SECTION ===== -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge glass-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Available for Internships &amp; AI / Data Projects</span>
+          </div>
+
+          <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
+          <h1 id="hero-title" class="hero-name" data-i18n="hero.name">Moustafa Mahmoud</h1>
+
+          <div class="hero-typewriter-wrap" aria-live="polite">
+            <span class="hero-focus-prefix" data-i18n="hero.focusPrefix">Focus:</span>
+            <span id="typed-role" class="typed-role">Data Science &amp; Data Analysis</span>
+            <span class="typed-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-headline-full" data-i18n="hero.headlineFull">
+            Data Science &amp; Data Analysis | Machine Learning &amp; Deep Learning | Computer Vision &amp; NLP | 3D
+            &amp; Unity
+          </p>
+
+          <p class="hero-subcopy" data-i18n="hero.subcopy">
+            Turning noisy, real-world datasets into reliable ML systems, clear BI insights, and interactive 3D
+            simulations.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg class="icon-flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Get In Touch</a>
+            <!-- ADD LINK HERE: CV PDF path (e.g., assets/cv/Moustafa_Mahmoud_CV.pdf) -->
+            <a href="#" class="btn btn-ghost" download aria-label="Download CV">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.ctaCv">Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-frame glass-card">
+            <!-- Profile Photo -->
+            <img src="assets/images/profile.jpg" alt="Moustafa Mahmoud" class="profile-photo">
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" data-i18n-aria="hero.scrollHint" aria-label="Scroll to explore">
+        <span data-i18n="hero.scrollHint">Scroll to explore</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="about.eyebrow">About Me</p>
+          <h2 id="about-title" class="section-title" data-i18n="about.title">Connecting Raw Data with Real-World Systems
+          </h2>
+        </div>
+
+        <div class="about-layout">
+          <article class="glass-card about-story reveal">
+            <p class="about-paragraph" data-i18n="about.p1">
+              Every dataset has a story buried inside it—usually hidden behind missing values, noise, and hundreds of
+              thousands of messy rows. My favorite part of working in Data Science and AI is digging through that chaos
+              to build something people can actually use.
+            </p>
+            <p class="about-paragraph" data-i18n="about.p2">
+              My journey into tech didn't start in just one lane. Working in Data Science and AI, I found myself equally
+              drawn to how data explains the physical world and how technology simulates it. On one screen, I might be
+              writing Python scripts on Linux to clean telemetry from 370,000 rows of electric vehicle driving data, or
+              building SQL queries and Power BI dashboards to turn raw numbers into clear decisions. On another, I'm
+              modeling 3D environments in Blender and building interactive games and safety simulations in Unity.
+            </p>
+            <p class="about-bullets-lead" data-i18n="about.bulletsLead">
+              That curiosity to connect data with real-world problems has shaped the projects I build today:
+            </p>
+            <ul class="about-highlights">
+              <li>
+                <span class="highlight-marker" aria-hidden="true"></span>
+                <div>
+                  <strong data-i18n="about.b1Title">Teaching models to see what's hard to spot:</strong>
+                  <span data-i18n="about.b1Text">Currently developing a computer vision pipeline using CNNs and
+                    super-resolution upscaling to restore low-resolution thermal images of solar panels and detect fault
+                    hotspots before they become costly failures.</span>
+                </div>
+              </li>
+              <li>
+                <span class="highlight-marker" aria-hidden="true"></span>
+                <div>
+                  <strong data-i18n="about.b2Title">Solving challenges under pressure:</strong>
+                  <span data-i18n="about.b2Text">At NASA Space Apps 2026 in Cairo, I stepped in as my team's data
+                    researcher—analyzing Earth analog sites to help plan for future Moon and Mars missions.</span>
+                </div>
+              </li>
+              <li>
+                <span class="highlight-marker" aria-hidden="true"></span>
+                <div>
+                  <strong data-i18n="about.b3Title">Building end-to-end systems:</strong>
+                  <span data-i18n="about.b3Text">From predicting hospital length of stay to connecting IoT hardware and
+                    cloud workflows with Docker and AWS, I enjoy taking a project all the way from raw data to a working
+                    solution.</span>
+                </div>
+              </li>
+            </ul>
+            <p class="about-paragraph" data-i18n="about.p3">
+              Along the way, programs like The University of Tokyo's GCI World AI course and IBM Data Analytics have
+              helped sharpen how I approach machine learning—not just as algorithms, but as practical engineering. Right
+              now, I'm looking for internships and hands-on projects in Data Analytics, Machine Learning, and AI where I
+              can keep learning, solve real problems, and contribute to a team that builds things that matter. Fluent in
+              English and Egyptian Arabic.
+            </p>
+          </article>
+
+          <aside class="about-stats reveal" aria-label="Key highlights">
+            <div class="glass-card stat-card">
+              <span class="stat-value" data-i18n="about.stat1Value">370K+</span>
+              <span class="stat-label" data-i18n="about.stat1Label">Telemetry Rows Analyzed</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-value" data-i18n="about.stat2Value">End-to-End</span>
+              <span class="stat-label" data-i18n="about.stat2Label">Data, ML, Cloud &amp; 3D</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-value" data-i18n="about.stat3Value">EN / AR</span>
+              <span class="stat-label" data-i18n="about.stat3Label">English &amp; Egyptian Arabic</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION SECTION ===== -->
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="education.eyebrow">Academic Background</p>
+          <h2 id="education-title" class="section-title" data-i18n="education.title">Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card">
+              <div class="timeline-header">
+                <div class="timeline-title-row">
+                  <h3 class="timeline-role" data-i18n="education.degree">B.Sc. in Data Science and Artificial
+                    Intelligence</h3>
+                  <span class="gpa-badge" id="gpa-badge">
+                    <span data-i18n="education.gpaLabel">GPA</span>
+                    <span id="gpa-value" data-target="3.6" dir="ltr">3.6</span>
+                  </span>
+                </div>
+                <span class="timeline-period" data-i18n="education.period">Undergraduate Program</span>
+              </div>
+              <p class="timeline-org" data-i18n="education.university">
+                ElSewedy University of Technology – Polytechnic of Egypt (SUTech)
+              </p>
+              <p class="timeline-desc" data-i18n="education.details">
+                Focused on statistical modeling, machine learning engineering, computer vision, natural language
+                processing, databases, and applied systems engineering.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="experience.eyebrow">Career &amp; Community</p>
+          <h2 id="experience-title" class="section-title" data-i18n="experience.title">Experience</h2>
+        </div>
+
+        <ol class="timeline">
+          <!-- Experience 1: NTI -->
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card exp-card">
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="experience.e1Role">Machine Learning &amp; Data Analysis Trainee
+                </h3>
+                <span class="timeline-period exp-badge-present" data-i18n="experience.e1Badge">Present</span>
+              </div>
+              <p class="timeline-org" data-i18n="experience.e1Org">National Telecommunication Institute (NTI) ·
+                Internship</p>
+              <p class="exp-meta" data-i18n="experience.e1Meta">Oct 2026 – Present · Zagazig, Ash Sharqiyah, Egypt ·
+                On-site</p>
+              <p class="timeline-desc" data-i18n="experience.e1Desc">
+                Completed an intensive 120-hour Digital Egypt Youth (DEY) training program at Creativa Innovation Hubs
+                combining applied machine learning engineering (90 hours) with freelance project management (30 hours).
+              </p>
+              <ul class="exp-skills-row" aria-label="Skills">
+                <li class="exp-skill-pill">Machine Learning</li>
+                <li class="exp-skill-pill">Data Analysis</li>
+                <li class="exp-skill-more" data-i18n="experience.e1More">+6 skills</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Experience 2: The University of Tokyo -->
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card exp-card">
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="experience.e2Role">Data Analyst</h3>
+                <span class="timeline-period" data-i18n="experience.e2Badge">2026</span>
+              </div>
+              <p class="timeline-org" data-i18n="experience.e2Org">The University of Tokyo · Internship</p>
+              <p class="exp-meta" data-i18n="experience.e2Meta">Mar 2026 – Aug 2026 · 6 mos · Tokyo, Japan · Remote</p>
+              <p class="timeline-desc" data-i18n="experience.e2Desc">
+                Successfully completed GCI World April 2026, a course on the fundamental theories and implementations of
+                Data Science, organized by the Matsuo-Iwasawa Laboratory, Graduate School of Engineering, The University
+                of Tokyo.
+              </p>
+              <div class="exp-attachment-box" data-modal-type="certificate" data-title-key="certificates.c1Title"
+                data-desc-key="certificates.c1Desc" data-category-key="certificates.c1Issuer"
+                data-tags="The University of Tokyo, Matsuo-Iwasawa Laboratory, GCI World"
+                data-image-hint="assets/images/cert-tokyo.png" data-action-url="#"
+                data-action-key="certificates.verifyBtn">
+                <button type="button" class="exp-cert-trigger" data-open-modal
+                  aria-label="View UTokyo GCI World Certificate">
+                  <span class="exp-cert-thumb">
+                    <img src="assets/images/cert-tokyo.png" alt="The University of Tokyo GCI World Certificate">
+                  </span>
+                  <span class="exp-cert-info">
+                    <strong data-i18n="experience.certLabel">Certificate</strong>
+                    <span data-i18n="certificates.c1Title">GCI World (Global Data Science &amp; AI Course)</span>
+                  </span>
+                  <svg class="icon-flip exp-cert-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+              <ul class="exp-skills-row" aria-label="Skills">
+                <li class="exp-skill-pill">Exploratory Data Analysis</li>
+                <li class="exp-skill-pill">Statistical Data Analysis</li>
+                <li class="exp-skill-more" data-i18n="experience.e2More">+4 skills</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Experience 3: WSTYM Program -->
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card exp-card">
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="experience.e3Role">Intern – Internet of Things (IoT) &amp;
+                  Artificial Intelligence (AI) Solutions</h3>
+                <span class="timeline-period" data-i18n="experience.e3Badge">2025</span>
+              </div>
+              <p class="timeline-org" data-i18n="experience.e3Org">WSTYM Program · Internship</p>
+              <p class="exp-meta" data-i18n="experience.e3Meta">Aug 2025 – Sep 2025 · 2 mos · El Sewedy University of
+                Technology, Egypt · On-site</p>
+              <p class="timeline-desc" data-i18n="experience.e3Desc">
+                Completed a practical internship program in IoT and AI solutions at El Sewedy University of Technology
+                under the WSTYM program.
+              </p>
+              <div class="exp-attachment-box" data-modal-type="certificate" data-title-key="certificates.c4Title"
+                data-desc-key="certificates.c4Desc" data-category-key="certificates.c4Issuer"
+                data-tags="IoT, AI Solutions, PLC, Connected Systems" data-image-hint="assets/images/cert-iot.png"
+                data-action-url="#" data-action-key="certificates.verifyBtn">
+                <button type="button" class="exp-cert-trigger" data-open-modal
+                  aria-label="View WSTYM IoT &amp; AI Certificate">
+                  <span class="exp-cert-thumb">
+                    <img src="assets/images/cert-iot.png" alt="IoT and AI Internship Certificate">
+                  </span>
+                  <span class="exp-cert-info">
+                    <strong data-i18n="experience.certLabel">Certificate</strong>
+                    <span data-i18n="certificates.c4Title">IoT Internship Completion Certificate</span>
+                  </span>
+                  <svg class="icon-flip exp-cert-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+              <ul class="exp-skills-row" aria-label="Skills">
+                <li class="exp-skill-pill">Internet of Things (IoT)</li>
+                <li class="exp-skill-pill">Programmable Logic Controller (PLC)</li>
+                <li class="exp-skill-more" data-i18n="experience.e3More">+3 skills</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="skills.eyebrow">Technical Stack</p>
+          <h2 id="skills-title" class="section-title" data-i18n="skills.title">Skills &amp; Capabilities</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">
+            Core engineering tools across analytics, intelligent modeling, and interactive 3D simulation.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1 -->
+          <article class="glass-card skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 16l4-4 4 3 5-7"></path>
+                </svg>
+              </span>
+              <h3 data-i18n="skills.c1Title">Data Science &amp; Data Analysis</h3>
+            </div>
+            <p class="skill-card-desc" data-i18n="skills.c1Desc">
+              Cleaning messy telemetry, running statistical analysis, and turning raw tables into executive BI insights.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>Python (Pandas, NumPy, SciPy)</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="Python data science proficiency">
+                  <div class="skill-fill" style="--skill-level: 92%;"></div>
+                </div>
+              </div>
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>SQL &amp; Power BI</span>
+                  <span>88%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="SQL and Power BI proficiency">
+                  <div class="skill-fill" style="--skill-level: 88%;"></div>
+                </div>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="skill-chip">Python</li>
+              <li class="skill-chip">Pandas</li>
+              <li class="skill-chip">NumPy</li>
+              <li class="skill-chip">Scikit-learn</li>
+              <li class="skill-chip">SciPy</li>
+              <li class="skill-chip">Matplotlib</li>
+              <li class="skill-chip">Seaborn</li>
+              <li class="skill-chip">SQL</li>
+              <li class="skill-chip">Power BI</li>
+              <li class="skill-chip">Data Cleansing</li>
+              <li class="skill-chip">Feature Engineering</li>
+            </ul>
+          </article>
+
+          <!-- Category 2 -->
+          <article class="glass-card skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83">
+                  </path>
+                </svg>
+              </span>
+              <h3 data-i18n="skills.c2Title">Machine Learning, Deep Learning, CV &amp; NLP</h3>
+            </div>
+            <p class="skill-card-desc" data-i18n="skills.c2Desc">
+              Designing predictive models, neural networks, super-resolution inspection pipelines, and language
+              workflows.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>Neural Networks &amp; CNNs</span>
+                  <span>89%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="89" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="Neural Networks and CNN proficiency">
+                  <div class="skill-fill" style="--skill-level: 89%;"></div>
+                </div>
+              </div>
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>Computer Vision &amp; NLP</span>
+                  <span>86%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="Computer Vision and NLP proficiency">
+                  <div class="skill-fill" style="--skill-level: 86%;"></div>
+                </div>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="skill-chip">Predictive Modeling</li>
+              <li class="skill-chip">TensorFlow / Keras</li>
+              <li class="skill-chip">Computer Vision</li>
+              <li class="skill-chip">Super-Resolution (ESRGAN)</li>
+              <li class="skill-chip">CNNs</li>
+              <li class="skill-chip">NLP</li>
+            </ul>
+          </article>
+
+          <!-- Category 3: 3D & Unity -->
+          <article class="glass-card skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon>
+                  <line x1="12" y1="22" x2="12" y2="12"></line>
+                  <line x1="21" y1="7" x2="12" y2="12"></line>
+                  <line x1="3" y1="7" x2="12" y2="12"></line>
+                </svg>
+              </span>
+              <h3 data-i18n="skills.c4Title">3D &amp; Unity</h3>
+            </div>
+            <p class="skill-card-desc" data-i18n="skills.c4Desc">
+              Proficient in 3D environment modeling with Blender and interactive simulation/game development in Unity.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>Blender 3D Environment Modeling</span>
+                  <span>86%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="Blender 3D modeling proficiency">
+                  <div class="skill-fill" style="--skill-level: 86%;"></div>
+                </div>
+              </div>
+              <div class="skill-bar-row">
+                <div class="skill-bar-meta">
+                  <span>Unity Interactive Simulations</span>
+                  <span>60%</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                  aria-label="Unity simulation proficiency">
+                  <div class="skill-fill" style="--skill-level: 60%;"></div>
+                </div>
+              </div>
+            </div>
+            <ul class="chip-list">
+              <li class="skill-chip">Blender</li>
+              <li class="skill-chip">Unity</li>
+              <li class="skill-chip">3D Environment Modeling</li>
+              <li class="skill-chip">Interactive Simulations</li>
+              <li class="skill-chip">Safety Game Mechanics</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="projects.eyebrow">Selected Work</p>
+          <h2 id="projects-title" class="section-title" data-i18n="projects.title">Projects Showcase</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            Applied pipelines spanning computer vision, clinical ML, large-scale EV telemetry, and interactive 3D safety
+            worlds.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs reveal" role="group" aria-label="Project category filters">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"
+            data-i18n="projects.filterAll">All</button>
+          <button type="button" class="filter-btn" data-filter="data-science" aria-pressed="false"
+            data-i18n="projects.filterDs">Data Science</button>
+          <button type="button" class="filter-btn" data-filter="machine-learning" aria-pressed="false"
+            data-i18n="projects.filterMl">Machine Learning</button>
+          <button type="button" class="filter-btn" data-filter="computer-vision" aria-pressed="false"
+            data-i18n="projects.filterCv">Computer Vision</button>
+          <button type="button" class="filter-btn" data-filter="3d-unity" aria-pressed="false"
+            data-i18n="projects.filter3d">3D &amp; Unity</button>
+        </div>
+
+        <!-- Patreon-Style Responsive Project Grid -->
+        <div class="projects-masonry" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card tilt-card reveal" data-categories="computer-vision machine-learning"
+            data-modal-type="project" data-title-key="projects.p1Title" data-desc-key="projects.p1Full"
+            data-category-key="projects.p1Cat" data-tags="CNNs, ESRGAN, Python, TensorFlow/Keras, Thermal Imaging"
+            data-image-hint="assets/images/project-solar-thermal.jpg" data-action-url="#"
+            data-action-key="projects.githubBtn">
+            <button type="button" class="card-thumb-trigger" data-open-modal
+              aria-label="Inspect Fault-Evidence-Preserving Learning project">
+              <div class="media-placeholder project-thumb">
+                <div class="placeholder-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+                    <circle cx="17" cy="20" r="3.5"></circle>
+                    <path d="M10 34l9-8 6 5 7-7 10 10"></path>
+                  </svg>
+                </div>
+                <span class="placeholder-label" data-i18n="testimonials.comingSoonBadge">Coming Soon</span>
+              </div>
+              <span class="thumb-overlay">
+                <span data-i18n="projects.detailsBtn">Details</span>
+              </span>
+            </button>
+
+            <div class="project-body">
+              <div class="project-category-pills">
+                <span class="mini-pill" data-i18n="projects.filterCv">Computer Vision</span>
+                <span class="mini-pill" data-i18n="projects.filterMl">Machine Learning</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p1Title">
+                Fault-Evidence-Preserving Learning for Low-Resolution Photovoltaic Thermal Inspection
+              </h3>
+              <p class="project-desc" data-i18n="projects.p1Desc">
+                Computer vision and super-resolution pipeline using CNNs and ESRGAN to restore downsampled UAV thermal
+                images and detect solar panel fault hotspots.
+              </p>
+              <ul class="tech-tags">
+                <li>CNNs</li>
+                <li>ESRGAN</li>
+                <li>Computer Vision</li>
+                <li>TensorFlow/Keras</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="projects.detailsBtn">Details</button>
+                <!-- ADD LINK HERE: GitHub repository URL for Photovoltaic Thermal Inspection -->
+                <a href="#" class="btn btn-sm btn-outline" data-i18n="projects.githubBtn">View on GitHub</a>
+                <!-- ADD LINK HERE: Live Demo or research paper URL -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="projects.demoBtn">Live Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card tilt-card reveal" data-categories="data-science machine-learning"
+            data-modal-type="project" data-title-key="projects.p2Title" data-desc-key="projects.p2Full"
+            data-category-key="projects.p2Cat"
+            data-tags="Python, Pandas, Scikit-learn, Feature Engineering, Predictive Modeling"
+            data-image-hint="assets/images/roject-hospital-los.jpeg" data-action-url="#"
+            data-action-key="projects.githubBtn">
+            <button type="button" class="card-thumb-trigger" data-open-modal
+              aria-label="Inspect Hospital Length of Stay Prediction project">
+              <img src="assets/images/roject-hospital-los.jpeg" alt="Hospital Length of Stay Prediction">
+              <span class="thumb-overlay">
+                <span data-i18n="projects.detailsBtn">Details</span>
+              </span>
+            </button>
+
+            <div class="project-body">
+              <div class="project-category-pills">
+                <span class="mini-pill" data-i18n="projects.filterDs">Data Science</span>
+                <span class="mini-pill" data-i18n="projects.filterMl">Machine Learning</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p2Title">
+                Hospital Length of Stay Prediction
+              </h3>
+              <p class="project-desc" data-i18n="projects.p2Desc">
+                End-to-end machine learning pipeline predicting patient hospitalization duration from clinical datasets.
+              </p>
+              <ul class="tech-tags">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Scikit-learn</li>
+                <li>EDA</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="projects.detailsBtn">Details</button>
+                <!-- ADD LINK HERE: GitHub repository URL for Hospital Length of Stay Prediction -->
+                <a href="#" class="btn btn-sm btn-outline" data-i18n="projects.githubBtn">View on GitHub</a>
+                <!-- ADD LINK HERE: Kaggle notebook URL for Hospital Length of Stay Prediction -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="projects.kaggleBtn">View on Kaggle</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card project-card tilt-card reveal" data-categories="data-science machine-learning"
+            data-modal-type="project" data-title-key="projects.p3Title" data-desc-key="projects.p3Full"
+            data-category-key="projects.p3Cat" data-tags="Python, Linux, Pandas, NumPy, Scikit-learn, 370K+ Rows"
+            data-image-hint="assets/images/project-ev-battery.jpg" data-action-url="#"
+            data-action-key="projects.kaggleBtn">
+            <button type="button" class="card-thumb-trigger" data-open-modal
+              aria-label="Inspect Predicting EV Battery Power project">
+              <div class="media-placeholder project-thumb">
+                <div class="placeholder-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+                    <path d="M25 16l-6 9h7l-5 9"></path>
+                  </svg>
+                </div>
+                <span class="placeholder-label" data-i18n="testimonials.comingSoonBadge">Coming Soon</span>
+              </div>
+              <span class="thumb-overlay">
+                <span data-i18n="projects.detailsBtn">Details</span>
+              </span>
+            </button>
+
+            <div class="project-body">
+              <div class="project-category-pills">
+                <span class="mini-pill" data-i18n="projects.filterDs">Data Science</span>
+                <span class="mini-pill" data-i18n="projects.filterMl">Machine Learning</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p3Title">
+                Predicting EV Battery Power from Real Driving Data
+              </h3>
+              <p class="project-desc" data-i18n="projects.p3Desc">
+                Large-scale ML baseline analysis cleaning and modeling 370,000+ rows of BMW i3 electric vehicle driving
+                telemetry.
+              </p>
+              <ul class="tech-tags">
+                <li>Python</li>
+                <li>NumPy</li>
+                <li>SciPy</li>
+                <li>Linux</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="projects.detailsBtn">Details</button>
+                <!-- ADD LINK HERE: GitHub repository URL for EV Battery Power Prediction -->
+                <a href="#" class="btn btn-sm btn-outline" data-i18n="projects.githubBtn">View on GitHub</a>
+                <!-- ADD LINK HERE: Kaggle notebook URL for EV Battery Power Prediction -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="projects.kaggleBtn">View on Kaggle</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="glass-card project-card tilt-card reveal" data-categories="3d-unity" data-modal-type="project"
+            data-title-key="projects.p4Title" data-desc-key="projects.p4Full" data-category-key="projects.p4Cat"
+            data-tags="Unity, Blender, C#, 3D Environments, Interactive Simulation"
+            data-image-hint="assets/images/project-safety-3d.jpg" data-action-url="#"
+            data-action-key="projects.renderBtn">
+            <button type="button" class="card-thumb-trigger" data-open-modal
+              aria-label="Inspect Interactive Workplace Safety Platform project">
+              <div class="media-placeholder project-thumb">
+                <div class="placeholder-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="24 8 38 16 38 32 24 40 10 32 10 16"></polygon>
+                    <path d="M24 24l14-8M24 24v16M24 24L10 16"></path>
+                  </svg>
+                </div>
+                <span class="placeholder-label" data-i18n="testimonials.comingSoonBadge">Coming Soon</span>
+              </div>
+              <span class="thumb-overlay">
+                <span data-i18n="projects.detailsBtn">Details</span>
+              </span>
+            </button>
+
+            <div class="project-body">
+              <div class="project-category-pills">
+                <span class="mini-pill" data-i18n="projects.filter3d">3D &amp; Unity</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p4Title">
+                Interactive Workplace Safety Platform &amp; 3D Environments
+              </h3>
+              <p class="project-desc" data-i18n="projects.p4Desc">
+                Interactive 3D safety simulations and games developed in Unity paired with custom 3D environments
+                modeled in Blender.
+              </p>
+              <ul class="tech-tags">
+                <li>Unity</li>
+                <li>Blender</li>
+                <li>3D Modeling</li>
+                <li>Simulations</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="projects.detailsBtn">Details</button>
+                <!-- ADD LINK HERE: GitHub repository URL for Safety Platform -->
+                <a href="#" class="btn btn-sm btn-outline" data-i18n="projects.githubBtn">View on GitHub</a>
+                <!-- ADD LINK HERE: Interactive 3D render or Unity WebGL demo URL -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="projects.renderBtn">View 3D Render</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3D & Unity Gallery Sub-Section (5 Photo-Only Tiles) -->
+        <div class="sub-section gallery-subsection" id="gallery-3d">
+          <div class="subsection-header reveal">
+            <p class="section-eyebrow" data-i18n="gallery.eyebrow">Visual Craft</p>
+            <h3 class="subsection-title" data-i18n="gallery.title">3D &amp; Unity Gallery</h3>
+            <p class="section-subtitle" data-i18n="gallery.subtitle">
+              Environment studies in Blender and interactive simulation scenes built in Unity. Click any tile to
+              inspect.
+            </p>
+          </div>
+
+          <div class="gallery-grid gallery-photo-grid">
+            <!-- Tile 1: Dark Atmospheric Street Scene -->
+            <article class="glass-card gallery-tile gallery-photo-tile reveal" data-modal-type="gallery"
+              data-title-key="gallery.g1Title" data-desc-key="gallery.g1Desc" data-category-key="gallery.g1Cat"
+              data-tags="3D Render, Atmospheric Lighting, Environment Art" data-image-hint="assets/images/gallery-1.png"
+              data-hide-action="true">
+              <button type="button" class="gallery-trigger" data-open-modal
+                aria-label="Dark Atmospheric Street Scene with Lit Streetlamps and Creature">
+                <img src="assets/images/gallery-1.png"
+                  alt="Dark atmospheric street scene with lit streetlamps and creature 3D render">
+                <span class="thumb-overlay"><span data-i18n="gallery.inspectBtn">Inspect Scene</span></span>
+              </button>
+            </article>
+
+            <!-- Tile 2: Traffic Safety Cone -->
+            <article class="glass-card gallery-tile gallery-photo-tile reveal" data-modal-type="gallery"
+              data-title-key="gallery.g2Title" data-desc-key="gallery.g2Desc" data-category-key="gallery.g2Cat"
+              data-tags="Blender, 3D Prop, Safety Asset" data-image-hint="assets/images/gallery-2.png"
+              data-hide-action="true">
+              <button type="button" class="gallery-trigger" data-open-modal aria-label="Traffic Safety Cone 3D Model">
+                <img src="assets/images/gallery-2.png" alt="Traffic safety cone 3D model in Blender">
+                <span class="thumb-overlay"><span data-i18n="gallery.inspectBtn">Inspect Scene</span></span>
+              </button>
+            </article>
+
+            <!-- Tile 3: Industrial Safety Helmet -->
+            <article class="glass-card gallery-tile gallery-photo-tile reveal" data-modal-type="gallery"
+              data-title-key="gallery.g3Title" data-desc-key="gallery.g3Desc" data-category-key="gallery.g3Cat"
+              data-tags="Blender, Hard-Surface Modeling, Safety Equipment" data-image-hint="assets/images/gallery-3.png"
+              data-hide-action="true">
+              <button type="button" class="gallery-trigger" data-open-modal
+                aria-label="Industrial Safety Helmet 3D Model">
+                <img src="assets/images/gallery-3.png" alt="Industrial safety helmet 3D model in Blender">
+                <span class="thumb-overlay"><span data-i18n="gallery.inspectBtn">Inspect Scene</span></span>
+              </button>
+            </article>
+
+            <!-- Tile 4: Warehouse Storage Rack & Cardboard Boxes -->
+            <article class="glass-card gallery-tile gallery-photo-tile reveal" data-modal-type="gallery"
+              data-title-key="gallery.g4Title" data-desc-key="gallery.g4Desc" data-category-key="gallery.g4Cat"
+              data-tags="Blender, Warehouse Asset, PBR Materials" data-image-hint="assets/images/gallery-4.png"
+              data-hide-action="true">
+              <button type="button" class="gallery-trigger" data-open-modal
+                aria-label="Warehouse Storage Rack and Cardboard Boxes 3D Asset">
+                <img src="assets/images/gallery-4.png"
+                  alt="Warehouse storage rack with cardboard boxes 3D model in Blender">
+                <span class="thumb-overlay"><span data-i18n="gallery.inspectBtn">Inspect Scene</span></span>
+              </button>
+            </article>
+
+            <!-- Tile 5: Industrial Factory Interior Environment -->
+            <article class="glass-card gallery-tile gallery-photo-tile reveal" data-modal-type="gallery"
+              data-title-key="gallery.g5Title" data-desc-key="gallery.g5Desc" data-category-key="gallery.g5Cat"
+              data-tags="Blender, Environment Modeling, Lighting" data-image-hint="assets/images/gallery-5.png"
+              data-hide-action="true">
+              <button type="button" class="gallery-trigger" data-open-modal
+                aria-label="Industrial Factory Interior Environment 3D Scene">
+                <img src="assets/images/gallery-5.png"
+                  alt="Industrial factory interior environment 3D scene in Blender">
+                <span class="thumb-overlay"><span data-i18n="gallery.inspectBtn">Inspect Scene</span></span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="testimonials.eyebrow">Endorsements</p>
+          <h2 id="testimonials-title" class="section-title" data-i18n="testimonials.title">Testimonials</h2>
+        </div>
+
+        <article class="glass-card coming-soon-card reveal">
+          <span class="coming-soon-badge" data-i18n="testimonials.comingSoonBadge">COMING SOON</span>
+          <h3 class="coming-soon-title" data-i18n="testimonials.comingSoonTitle">Client &amp; Collaborator Reviews
+            Coming Soon</h3>
+          <p class="coming-soon-text" data-i18n="testimonials.comingSoonText">
+            Currently building and delivering projects—verified feedback from clients, supervisors, and teammates will
+            be featured here soon.
+          </p>
+          <a href="#contact" class="btn btn-primary">
+            <span data-i18n="testimonials.comingSoonCta">Work With Me</span>
+            <svg class="icon-flip" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </article>
+
+        <!-- FUTURE TESTIMONIAL CARD TEMPLATE:
+        <div class="testimonials-grid">
+          <article class="glass-card testimonial-card">
+            <blockquote class="testimonial-message">
+              "Replace with verified client, supervisor, or teammate quote."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img src="assets/images/avatar-1.jpg" alt="Reviewer Name">
+              </div>
+              <div>
+                <p class="testimonial-name">Reviewer Name</p>
+                <p class="testimonial-role">Role / Organization</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATES SECTION ===== -->
+    <section id="certificates" class="section" aria-labelledby="certificates-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="certificates.eyebrow">Credentials</p>
+          <h2 id="certificates-title" class="section-title" data-i18n="certificates.title">Certificates &amp; Training
+          </h2>
+          <p class="section-subtitle" data-i18n="certificates.subtitle">
+            Specialized technical programs, global AI fellowships, and national engineering tracks.
+          </p>
+        </div>
+
+        <div class="certificates-grid">
+          <!-- Cert 1 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c1Title" data-desc-key="certificates.c1Desc"
+            data-category-key="certificates.c1Issuer"
+            data-tags="The University of Tokyo, Matsuo-Iwasawa Laboratory, Global AI"
+            data-image-hint="assets/images/cert-tokyo.png" data-action-url="#" data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open GCI World certificate preview">
+              <img src="assets/images/cert-tokyo.png" alt="The University of Tokyo GCI World Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title" data-i18n="certificates.c1Title">GCI World (Global Data Science &amp; AI Course)
+              </h3>
+              <p class="cert-issuer" data-i18n="certificates.c1Issuer">Matsuo-Iwasawa Laboratory, The University of
+                Tokyo</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for GCI World certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 2 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c2Title" data-desc-key="certificates.c2Desc"
+            data-category-key="certificates.c2Issuer" data-tags="IBM, Coursera, Python, SQL, Data Analytics"
+            data-image-hint="assets/images/cert-ibm.png" data-action-url="#" data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open IBM Data Analytics certificate preview">
+              <img src="assets/images/cert-ibm.png" alt="IBM Data Analytics Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title" data-i18n="certificates.c2Title">IBM Data Analytics Professional Certificate</h3>
+              <p class="cert-issuer" data-i18n="certificates.c2Issuer">Coursera</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for IBM certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 3 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c3Title" data-desc-key="certificates.c3Desc"
+            data-category-key="certificates.c3Issuer" data-tags="NASA Space Apps 2026, Cairo, Earth Analog Analysis"
+            data-image-hint="assets/images/cert-nasa.png" data-action-url="#" data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open NASA Space Apps Challenge certificate preview">
+              <img src="assets/images/cert-nasa.png" alt="NASA Space Apps Challenge Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title" data-i18n="certificates.c3Title">NASA Space Apps Challenge 2026 (Cairo)</h3>
+              <p class="cert-issuer" data-i18n="certificates.c3Issuer">Data Researcher</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for NASA Space Apps certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 4 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c4Title" data-desc-key="certificates.c4Desc"
+            data-category-key="certificates.c4Issuer" data-tags="IoT, Microcontrollers, ESP32, Connected Devices"
+            data-image-hint="assets/images/cert-iot.png" data-action-url="#" data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open IoT Internship certificate preview">
+              <img src="assets/images/cert-iot.png" alt="IoT and AI Internship Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title" data-i18n="certificates.c4Title">IoT Internship Completion Certificate</h3>
+              <p class="cert-issuer" data-i18n="certificates.c4Issuer">Concloud / WSTYM</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for IoT Internship certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 5 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c5Title" data-desc-key="certificates.c5Desc"
+            data-category-key="certificates.c5Issuer"
+            data-tags="Huawei, HCIA-AI V4.0, Artificial Intelligence, Deep Learning"
+            data-image-hint="assets/images/cert-hcia.png" data-action-url="#" data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open HCIA-AI V4.0 certificate preview">
+              <img src="assets/images/cert-hcia.png" alt="HCIA-AI V4.0 Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title">HCIA-AI V4.0 Course</h3>
+              <p class="cert-issuer">Huawei ICT Academy</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for HCIA-AI V4.0 certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 6 -->
+          <article class="glass-card cert-card reveal" data-modal-type="certificate"
+            data-title-key="certificates.c6Title" data-desc-key="certificates.c6Desc"
+            data-category-key="certificates.c6Issuer" data-tags="Mahara-Tech, ITI, Python Programming, Fundamentals"
+            data-image-hint="assets/images/cert-mahara.png" data-action-url="#"
+            data-action-key="certificates.verifyBtn">
+            <button type="button" class="cert-thumb-trigger" data-open-modal
+              aria-label="Open Python Programming Basics certificate preview">
+              <img src="assets/images/cert-mahara.png" alt="Mahara-Tech Python Programming Certificate">
+              <span class="thumb-overlay"><span data-i18n="certificates.viewBtn">View Certificate</span></span>
+            </button>
+            <div class="cert-body">
+              <h3 class="cert-title">Python Programming Basics</h3>
+              <p class="cert-issuer">Mahara-Tech (ITI)</p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-modal
+                  data-i18n="certificates.viewBtn">View Certificate</button>
+                <!-- ADD LINK HERE: Credential verification URL for Mahara-Tech Python certificate -->
+                <a href="#" class="btn btn-sm btn-ghost" data-i18n="certificates.verifyBtn">Verify Credential</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="services.eyebrow">How I Can Help</p>
+          <h2 id="services-title" class="section-title" data-i18n="services.title">Services</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Practical data, AI, and interactive 3D solutions tailored to real operational needs.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s1Title">Exploratory Data Analysis (EDA) &amp; Data Cleansing</h3>
+            <p data-i18n="services.s1Desc">
+              Handling missing values, outliers, and noisy raw records to uncover hidden patterns and deliver clean,
+              analysis-ready datasets.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M7 16v-4M12 16V8M17 16v-6"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s2Title">Data Analysis &amp; Visualization</h3>
+            <p data-i18n="services.s2Desc">
+              Transforming structured datasets into clear statistical insights, reports, and interactive visual
+              dashboards that drive decisions.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-5 4 3 5-7"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s3Title">Machine Learning Solutions</h3>
+            <p data-i18n="services.s3Desc">
+              Building, training, and evaluating predictive regression and classification models tailored to real-world
+              tabular and telemetry data.
+            </p>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="7" r="2"></circle>
+                <circle cx="5" cy="17" r="2"></circle>
+                <circle cx="12" cy="5" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+                <path d="M7 7h3M7 17h3M7 7l3 5M7 17l3-5M14 5l3 7M14 12h3M14 19l3-7"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s4Title">Deep Learning Architectures</h3>
+            <p data-i18n="services.s4Desc">
+              Designing and fine-tuning multi-layer neural networks for complex pattern recognition, forecasting, and
+              high-dimensional data tasks.
+            </p>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s5Title">Computer Vision Systems</h3>
+            <p data-i18n="services.s5Desc">
+              Developing CNN-based image inspection, detection, and super-resolution pipelines to extract visual
+              evidence from low-resolution imagery.
+            </p>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M8 9h8M8 13h5"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s6Title">Natural Language Processing (NLP)</h3>
+            <p data-i18n="services.s6Desc">
+              Building text preprocessing, classification, sentiment analysis, and language-understanding pipelines for
+              Arabic and English text data.
+            </p>
+          </article>
+
+          <!-- Service 7 -->
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l9 5v10l-9 5-9-5V7z"></path>
+                <path d="M12 22V12"></path>
+                <path d="M21 7l-9 5-9-5"></path>
+              </svg>
+            </span>
+            <h3 data-i18n="services.s7Title">3D Product Modeling &amp; Unity Game Development</h3>
+            <p data-i18n="services.s7Desc">
+              Creating detailed 3D product renders and environments in Blender alongside interactive games and
+              simulations in Unity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" data-i18n="contact.eyebrow">Let's Connect</p>
+          <h2 id="contact-title" class="section-title" data-i18n="contact.title">Get In Touch</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">
+            Open to internships, freelance analytics &amp; ML engagements, and collaborative AI or 3D engineering
+            projects.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Channels -->
+          <aside class="glass-card contact-info reveal">
+            <h3 data-i18n="contact.infoTitle">Direct Channels</h3>
+            <p class="contact-info-lead" data-i18n="contact.infoLead">
+              Reach out directly by email or connect through LinkedIn, GitHub, and Kaggle.
+            </p>
+
+            <ul class="contact-links">
+              <li>
+                <a href="mailto:mustafataha572006@gmail.com" class="contact-link-item">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </span>
+                  <span class="contact-link-text">
+                    <strong data-i18n="contact.emailLabel">Email</strong>
+                    <span dir="ltr">mustafataha572006@gmail.com</span>
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.linkedin.com/in/dev-mustafa-taha" target="_blank" rel="noopener noreferrer"
+                  class="contact-link-item">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </span>
+                  <span class="contact-link-text">
+                    <strong data-i18n="contact.linkedinLabel">LinkedIn</strong>
+                    <span dir="ltr">linkedin.com/in/dev-mustafa-taha</span>
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://github.com/moustafa-lab" target="_blank" rel="noopener noreferrer"
+                  class="contact-link-item">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                      </path>
+                    </svg>
+                  </span>
+                  <span class="contact-link-text">
+                    <strong data-i18n="contact.githubLabel">GitHub</strong>
+                    <span dir="ltr">github.com/moustafa-lab</span>
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.kaggle.com/darkignth" target="_blank" rel="noopener noreferrer"
+                  class="contact-link-item">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 3v18M17 9l-8 5 9 7"></path>
+                    </svg>
+                  </span>
+                  <span class="contact-link-text">
+                    <strong data-i18n="contact.kaggleLabel">Kaggle</strong>
+                    <span dir="ltr">kaggle.com/darkignth</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Interactive Contact Form -->
+          <div class="glass-card contact-form-card reveal">
+            <h3 data-i18n="contact.formTitle">Send a Message</h3>
+            <!-- ADD LINK HERE: Formspree endpoint / EmailJS keys (paste Formspree URL into data-form-endpoint="", e.g. https://formspree.io/f/your_id) -->
+            <form id="contact-form" class="contact-form" data-form-endpoint="" novalidate>
+              <!-- Basic Honeypot Anti-Spam Field -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-group">
+                <label for="contact-name" data-i18n="contact.nameLabel">Full Name</label>
+                <input type="text" id="contact-name" name="name" required autocomplete="name"
+                  data-i18n-placeholder="contact.namePlaceholder" placeholder="Your name" aria-describedby="error-name">
+                <span id="error-name" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" data-i18n="contact.emailInputLabel">Email Address</label>
+                <input type="email" id="contact-email" name="email" required autocomplete="email"
+                  data-i18n-placeholder="contact.emailPlaceholder" placeholder="you@example.com"
+                  aria-describedby="error-email">
+                <span id="error-email" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" data-i18n="contact.messageLabel">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required
+                  data-i18n-placeholder="contact.messagePlaceholder"
+                  placeholder="Tell me about your project, internship opportunity, or idea..."
+                  aria-describedby="error-message"></textarea>
+                <span id="error-message" class="field-error" role="alert"></span>
+              </div>
+
+              <button type="submit" id="contact-submit" class="btn btn-primary submit-btn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label" data-i18n="contact.submitBtn">Send Message</span>
+              </button>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <div>
+          <strong data-i18n="nav.brand">Moustafa Mahmoud</strong>
+          <p class="footer-tagline" data-i18n="footer.tagline">Data Science, AI &amp; Interactive 3D
+            Engineering.</p>
+        </div>
+      </div>
+
+      <div class="footer-social" aria-label="Social Media">
+        <a href="mailto:mustafataha572006@gmail.com" class="icon-btn" aria-label="Email Moustafa Mahmoud">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/dev-mustafa-taha" target="_blank" rel="noopener noreferrer"
+          class="icon-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="https://github.com/moustafa-lab" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+        </a>
+        <a href="https://www.kaggle.com/darkignth" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="Kaggle">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3v18M17 9l-8 5 9 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <p class="footer-copy" data-i18n="footer.rights">© 2026 Moustafa Mahmoud. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP BUTTON ===== -->
+  <button type="button" id="back-to-top" class="back-to-top icon-btn" data-i18n-aria="footer.backToTop"
+    aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ===== ACCESSIBLE LIGHTBOX MODAL ===== -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-describedby="modal-desc" aria-hidden="true">
+    <div class="modal-dialog glass-card" tabindex="-1">
+      <button type="button" id="modal-close" class="icon-btn modal-close" data-i18n-aria="modal.close"
+        aria-label="Close preview dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-media" id="modal-media">
+        <div class="media-placeholder modal-placeholder">
+          <div class="placeholder-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+              <circle cx="17" cy="20" r="3.5"></circle>
+              <path d="M10 34l9-8 6 5 7-7 10 10"></path>
+            </svg>
+          </div>
+          <span class="placeholder-label" data-i18n="testimonials.comingSoonBadge">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <span class="mini-pill" id="modal-category"></span>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <ul id="modal-tags" class="tech-tags"></ul>
+        <div class="modal-footer-actions">
+          <a href="#" id="modal-action-link" class="btn btn-primary btn-sm"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Pinned Three.js r149 (global THREE bundle — works seamlessly via file:// and GitHub Pages) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/testimonials.js"></script>
+  <script defer src="js/background3d.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+
+</html>
